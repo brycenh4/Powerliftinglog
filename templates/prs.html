@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Personal Records</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Exercise</label>
+    <select name="exercise" class="form-select" required>
+      {% for ex in exercises %}
+        <option value="{{ ex }}">{{ ex }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">PR Weight (lbs)</label>
+    <input type="number" name="pr_weight" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Add PR</button>
+</form>
+
+{% if prs %}
+  <h3 class="mt-4">All Personal Records</h3>
+  <ul class="list-group">
+    {% for record in prs %}
+      <li class="list-group-item">{{ record.exercise }}: {{ record.pr_weight }} lbs</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}
